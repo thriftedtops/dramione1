@@ -142,7 +142,7 @@ function row(t,s,fn){const r=el(fn?"button":"div","row",t,fn);r.append(el("small
 let last="";
 const fmt2=d=>d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}).replace(",","");
 function tick(){const d=now();$("st").textContent=$("lt").textContent=hm(d);$("ld").textContent=fmt2(d);
- const k=hm(d)+d.toDateString();if(k!==last){last=k;$("notifs").replaceChildren(...NOTIFS.filter(n=>seen(n.at)).slice(-3).map(n=>{const e=el("div","notif"),t=el("div","");const who=n.from||n.app,p=el("i","",who[0]),a=el("em",""),id={Instagram:"owlgram",WhatsApp:"whatsowl",X:"cuitter"}[n.app];if(n.pp)p.style.background="url("+n.pp+") center/cover";a.style.backgroundImage="url(icons/"+id+".png)";p.append(a);t.append(el("strong","",who),el("br",""),n.text);e.append(p,t,el("small","","now"));return e}));
+ const k=hm(d)+d.toDateString();if(k!==last){last=k;$("notifs").replaceChildren(...NOTIFS.filter(n=>seen(n.at)).slice(-3).map(n=>{const e=el("div","notif"),t=el("div","");const who=n.from||n.app,p=el("i","",who[0]),a=el("em",""),id={Instagram:"owlgram",WhatsApp:"whatsowl",X:"cuitter"}[n.app];if(n.pp)p.style.background="url("+n.pp+") center/cover";a.style.backgroundImage="url(icons/"+id+".jpg)";p.append(a);t.append(el("strong","",who),el("br",""),n.text);e.append(p,t,el("small","","now"));return e}));
   const c=document.querySelector('#grid .app:nth-of-type(5) b')||null;document.querySelectorAll(".app").forEach(a=>{if(a.textContent.endsWith("Calendar")){const x=a.querySelector("b");x.style.color="#111"}});if(current)render()}}
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));$("hb").style.display=id==="home"||id==="view"?"block":"none";$("st").style.visibility=id==="lock"?"hidden":"visible";$("phone").querySelector(".status").style.color=id==="view"?"#000":"#fff"}
 function render(){const b=$("body");b.replaceChildren();$("title").textContent=chat?chat.name:APPS[current][0];$("back").textContent=chat?"‹ Chat":"‹ Home";
@@ -164,9 +164,9 @@ function render(){const b=$("body");b.replaceChildren();$("title").textContent=c
 function jump(t){base=+new Date(t);real=Date.now();last="";tick()}
 const ICONS={}; // ikon buatanmu: {notes:"data:image/png;base64,..."}
 const BADGE={socials:"3.017",owlgram:"4",whatsowl:"3.019",phone:"2",sms:"2.222"};
-function icon(id,glyph,c){const b=el("b","");b.style.background="#ffffff1f";const m=el("img","");m.alt="";m.onerror=()=>m.remove();m.src=ICONS[id]||"icons/"+id+".png";b.append(m);return b}
+function icon(id,glyph,c){const b=el("b","");b.style.background="#ffffff1f";const m=el("img","");m.alt="";m.onerror=()=>m.remove();m.src=ICONS[id]||"icons/"+id+".jpg";b.append(m);return b}
 function app(id,name,glyph,c,box,fn){const a=el("button","app",null,fn||(APPS[id]?()=>{current=id;chat=null;$("folder").classList.remove("on");render();show("view")}:null));a.append(icon(id,glyph,c),name);if(BADGE[id])a.append(el("i","badge",BADGE[id]));$(box).append(a);return a}
-const f=app("socials","socials","","#fff4","grid",()=>$("folder").classList.add("on"));const mini=f.querySelector("b");mini.className="mini";["owlgram","whatsowl","cuitter"].forEach(id=>{const x=el("s","");x.style.background="#ffffff55 url(icons/"+id+".png) center/cover";mini.append(x)});
+const f=app("socials","socials","","#fff4","grid",()=>$("folder").classList.add("on"));const mini=f.querySelector("b");mini.className="mini";["owlgram","whatsowl","cuitter"].forEach(id=>{const x=el("s","");x.style.background="#ffffff55 url(icons/"+id+".jpg) center/cover";mini.append(x)});
 [["owlgram","Instagram","I","#b5467f"],["whatsowl","WhatsApp","W","#2fa45a"],["cuitter","X","X","#111"]].forEach(x=>app(...x,"fin"));
 app("photos","Photos","✿","#d98aa8","grid");app("books","Books","▤","#e8823a","grid");app("notes","Notes","≡","#e5bd38","grid");
 app("calendar","Calendar","","#fff","grid");app("clock","Clock","◷","#222","grid");app("camera","Camera","◉","#777","grid");app("calc","Calculator","±","#555","grid");
